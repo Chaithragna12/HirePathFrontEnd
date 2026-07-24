@@ -27,7 +27,7 @@ const SavedJobCard = ({ job, onDelete }) => {
 
                 <button
                     className="remove-btn"
-                    onClick={() => onDelete(job.jobId)}
+                    onClick={() => onDelete(job.id)}
                 >
                     Remove
                 </button>

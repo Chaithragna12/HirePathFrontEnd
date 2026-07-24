@@ -1,8 +1,9 @@
 import "./JobCard.css";
 
-const JobCard = ({ job, onSave }) => {
+const JobCard = ({ job, onSave, onTrack }) => {
   return (
     <div className="job-card">
+
       <h2>{job.title}</h2>
 
       <p className="company">
@@ -14,15 +15,18 @@ const JobCard = ({ job, onSave }) => {
       </p>
 
       <p className="salary">
-        ₹ {job.salary_min} - ₹ {job.salary_max}
-      </p>
+  {job.salary_min != null && job.salary_max != null
+    ? `₹ ${job.salary_min.toLocaleString()} - ₹ ${job.salary_max.toLocaleString()}`
+    : "Salary Not Disclosed"}
+</p>
 
       <div className="buttons">
+
         <button
           className="save-btn"
           onClick={() => onSave(job)}
         >
-          ❤️ Save
+           Save
         </button>
 
         <a
@@ -33,7 +37,16 @@ const JobCard = ({ job, onSave }) => {
         >
           Apply
         </a>
+
+        <button
+          className="track-btn"
+          onClick={() => onTrack(job)}
+        >
+          Track Application
+        </button>
+
       </div>
+
     </div>
   );
 };

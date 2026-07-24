@@ -5,6 +5,19 @@
     top: 0;
     z-index: 100;
 }
+.logout-btn{
+    padding:10px 20px;
+    border:none;
+    border-radius:6px;
+    background:#dc2626;
+    color:#fff;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.logout-btn:hover{
+    background:#b91c1c;
+}
 
 .navbar-container {
     width: 90%;
